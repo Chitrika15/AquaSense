@@ -1,0 +1,306 @@
+{% extends 'water_analysis/base.html' %}
+
+{% block title %}Home - Urban Water Analysis{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-5">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="hero-section bg-gradient-primary text-white rounded-4 p-5">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <h1 class="display-4 fw-bold mb-4">
+                            Urban Water Scarcity & Consumption Analysis System
+                        </h1>
+                        <p class="lead mb-4">
+                            A comprehensive platform for analyzing water supply patterns, detecting scarcity zones, 
+                            and generating actionable insights for sustainable urban water management.
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg">
+                                <i class="bi bi-speedometer2 me-2"></i>View Dashboard
+                            </a>
+                            {% if user.is_authenticated %}
+                            <a href="{% url 'upload_dataset' %}" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-cloud-upload me-2"></i>Upload Data
+                            </a>
+                            {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Admin Login
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-none d-lg-block text-center">
+                        <i class="bi bi-droplet-half display-1" style="font-size: 12rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">System Overview</h2>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-primary-soft text-primary rounded-circle">
+                            <i class="bi bi-database"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h3 class="mb-0">{{ total_records|default:"0" }}</h3>
+                            <p class="text-muted mb-0">Total Records</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-success-soft text-success rounded-circle">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h3 class="mb-0">{{ total_cities|default:"0" }}</h3>
+                            <p class="text-muted mb-0">Cities Covered</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-warning-soft text-warning rounded-circle">
+                            <i class="bi bi-water"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h3 class="mb-0">{{ avg_supply|default:"0" }} MLD</h3>
+                            <p class="text-muted mb-0">Avg. Supply</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card stat-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="stat-icon bg-danger-soft text-danger rounded-circle">
+                            <i class="bi bi-exclamation-triangle"></i>
+                        </div>
+                        <div class="ms-3">
+                            <h3 class="mb-0">{{ avg_shortage|default:"0" }}%</h3>
+                            <p class="text-muted mb-0">Avg. Shortage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">Key Features</h2>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-primary text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <h5 class="card-title">Trend Analysis</h5>
+                    <p class="card-text text-muted">
+                        Analyze water supply and consumption trends over time with interactive visualizations.
+                    </p>
+                    <a href="{% url 'seasonal_trends' %}" class="btn btn-outline-primary btn-sm">
+                        Explore Trends
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-success text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+                    <h5 class="card-title">Correlation Analysis</h5>
+                    <p class="card-text text-muted">
+                        Discover relationships between water metrics, rainfall, population, and more.
+                    </p>
+                    <a href="{% url 'correlation_analysis' %}" class="btn btn-outline-success btn-sm">
+                        View Correlations
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-danger text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-exclamation-octagon"></i>
+                    </div>
+                    <h5 class="card-title">Scarcity Detection</h5>
+                    <p class="card-text text-muted">
+                        ML-powered clustering to identify water-scarce zones requiring immediate attention.
+                    </p>
+                    <a href="{% url 'scarcity_detection' %}" class="btn btn-outline-danger btn-sm">
+                        Detect Zones
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-info text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-bar-chart"></i>
+                    </div>
+                    <h5 class="card-title">City Comparison</h5>
+                    <p class="card-text text-muted">
+                        Compare water management efficiency across different cities and regions.
+                    </p>
+                    <a href="{% url 'city_comparison' %}" class="btn btn-outline-info btn-sm">
+                        Compare Cities
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-warning text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h5 class="card-title">Smart Insights</h5>
+                    <p class="card-text text-muted">
+                        Data-driven recommendations for water conservation and policy interventions.
+                    </p>
+                    <a href="{% url 'insights' %}" class="btn btn-outline-warning btn-sm">
+                        View Insights
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card feature-card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-secondary text-white rounded-circle mx-auto mb-3">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                    </div>
+                    <h5 class="card-title">Report Generation</h5>
+                    <p class="card-text text-muted">
+                        Generate comprehensive PDF and Excel reports for stakeholder presentations.
+                    </p>
+                    <a href="{% url 'reports' %}" class="btn btn-outline-secondary btn-sm">
+                        Generate Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- How It Works -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="mb-4">How It Works</h2>
+        </div>
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-4 mb-md-0">
+                            <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">1</div>
+                            <h6>Upload Data</h6>
+                            <p class="text-muted small">
+                                Upload CSV/Excel files containing water supply and consumption data
+                            </p>
+                        </div>
+                        <div class="col-md-3 text-center mb-4 mb-md-0">
+                            <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">2</div>
+                            <h6>Process & Analyze</h6>
+                            <p class="text-muted small">
+                                System automatically processes data and performs statistical analysis
+                            </p>
+                        </div>
+                        <div class="col-md-3 text-center mb-4 mb-md-0">
+                            <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">3</div>
+                            <h6>Visualize</h6>
+                            <p class="text-muted small">
+                                Explore interactive charts, heatmaps, and correlation matrices
+                            </p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3">4</div>
+                            <h6>Take Action</h6>
+                            <p class="text-muted small">
+                                Use insights to make data-driven decisions and generate reports
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .bg-primary-soft { background-color: rgba(52, 152, 219, 0.15); }
+    .bg-success-soft { background-color: rgba(39, 174, 96, 0.15); }
+    .bg-warning-soft { background-color: rgba(243, 156, 18, 0.15); }
+    .bg-danger-soft { background-color: rgba(231, 76, 60, 0.15); }
+    
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+    }
+    
+    .step-number {
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+    }
+</style>
+{% endblock %}
